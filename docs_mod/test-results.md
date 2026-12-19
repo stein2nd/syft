@@ -167,7 +167,23 @@ npx s2j-acknowledgements generate \
 | Components 物理行数 | **24行 = 24パッケージ** (Copyright 列による **Markdown 表分裂なし**) |
 | `swiftui-math` | MIT + Copyright **1セル** (`; ` 区切り、3件) |
 | `textual` | 複合 SPDX + Copyright (期待どおり) |
-| `s2j-*` GPL | **1行/パッケージ** だがセル内容は FSF + GPL プレースホルダ (文言整理は fork / `packageOverrides` 次) |
+| `s2j-*` GPL | **1行/パッケージ** だがセル内容は FSF + GPL プレースホルダだった (文言整理は [ADR-002](./decisions/002-gpl-appendix-copyright-marker.md) P2-4、`packageOverrides` は例外用) |
 | Ack verbose | `copyright collapsed 0 row(s)` (fork 側ですでに1行化) |
 
-**結論:** fork + Ack **v0.5.1** で **表分裂問題は解消**。GPL `s2j-*` の Copyright **文言** と `textual` → **MIT** 一語は未着手 (案 C)。
+**結論:** fork + Ack **v0.5.1** で **表分裂問題は解消**。GPL `s2j-*` の Copyright **文言** は P2-4 ([ADR-002](./decisions/002-gpl-appendix-copyright-marker.md)) で Syft 側改善。`textual` → **MIT** 一語は未着手 (案 C)。
+
+### `P2-4` GPL 付録 Copyright (2026-12-19) `{@docs_mod_test-results:s-p2-4-gpl-copyright}`
+
+**範囲:** Syft `extractCopyrightLines` — `one line to give the program` マーカー直後の4桁年付き `Copyright` のみ ([ADR-002](./decisions/002-gpl-appendix-copyright-marker.md))。
+
+**自動:** `go test ./syft/pkg/cataloger/noticeenrichment/ -run 'GplAppendix|s2jAboutWindow'` — フィクスチャ `testdata/licenses/s2j-about-window-LICENSE` で期待 `Copyright (C) 2024  Koutarou Ishikawa` のみ。
+
+**手動 (2026-12-19):** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) で `build:release:clean` → `ack:generate`。Components **24行**、Copyright 列分裂なし。
+
+| パッケージ | Copyright 列 (抜粋) |
+| --- | --- |
+| `s2j-about-window` 3.0.21 | `Copyright (C) 2024  Koutarou Ishikawa` (FSF、テンプレートなし) |
+| `s2j-maintenance-store` 0.0.6 | `Copyright (C) 2026  Koutarou Ishikawa` |
+| `s2j-source-list` 2.0.32 | `Copyright (C) 2024  Koutarou Ishikawa` |
+
+`swift-concurrency-extras` / `textual` / `swiftui-math` は従来どおり。未充足 `(unknown)` 行は変更なし。

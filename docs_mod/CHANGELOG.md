@@ -2,6 +2,18 @@
 
 ## unreleased
 
+### Changed
+
+* **Copyright (P2-4 / ADR-002):** GPL 付録の `one line to give the program` マーカー直後 (最大5行) に4桁年付き `Copyright` があるとき、その行だけを `copyrightText` にする (`s2j-about-window` → `Copyright (C) 2024  Koutarou Ishikawa`)。マーカーなしは従来の全文スキャン。
+
+### Added
+
+* [ADR-002](./decisions/002-gpl-appendix-copyright-marker.md)、`noticeenrichment/testdata/licenses/s2j-about-window-LICENSE`、マーカー近傍のユニットテスト。
+
+### Verified
+
+* **Cozy Brew (2026-12-19):** `build:release:clean` + `ack:generate` — GPL `s2j-*` の Copyright 列が著者表記のみ ([test-results § P2-4](./test-results.md#docs_mod_test-results-s-p2-4-gpl-copyright))。
+
 ## 0.0.4 - 2026-12-14
 
 ### Changed

@@ -104,6 +104,7 @@ SPDX 出力では **`license.Declared` のみ** が `licenseDeclared` に載る�
 | P2-1 | LICENSE から copyright 抽出 (既知の簡易ヒューリスティック) |
 | P2-2 | SPDX `copyrightText` 出力 |
 | P2-3 | `docs_mod/test-results.md` に [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) **3** 件追記 |
+| P2-4 | [ADR-002](./decisions/002-gpl-appendix-copyright-marker.md) — GPL 付録マーカー近傍の Copyright 優先 (`s2j-about-window` 等) |
 
 **コード正本 (P2-1 / P2-2):** `noticeenrichment/copyright.go`、`filesystem_enrichment.go` (`applyCopyrightReplacements`)、`pkg.NoticeFilesystemMetadata` + `pkg.Package.NoticeFilesystem` (`pkg/notice_filesystem.go`、`hash:"ignore"`)、`spdxhelpers.packageCopyrightText`。
 
@@ -114,7 +115,7 @@ SPDX 出力では **`license.Declared` のみ** が `licenseDeclared` に載る�
 ライセンス置換ループの **後** に全パッケージに独立パス (eligibility は使わない)。
 
 1. すでに `NoticeFilesystem.CopyrightText` が非空ならスキップ。
-2. 各 `pkg.License.Contents` から `extractCopyrightLines` — 行頭が `Copyright` (大文字始まり) / `©` / `(c)` のみ。GPL 本文の `copyright on the Program…` は **含めない**。複数行は **`; `** で1フィールドに連結。
+2. 各 `pkg.License.Contents` から `extractCopyrightLines` — 行頭が `Copyright` (大文字始まり) / `©` / `(c)` のみ。GPL 本文の `copyright on the Program…` は **含めない**。複数行は **`; `** で1フィールドに連結。**GPL 付録** (`one line to give the program` マーカー直後) に記入済み年付き `Copyright` があるときは [ADR-002](./decisions/002-gpl-appendix-copyright-marker.md)どおり **その行のみ** (FSF 行は出さない)。
 3. まだ空なら `enrichmentCheckoutDirs` + `licenses.FindInDirs` で LICENSE を読み、同抽出。
 4. 非空なら `p.NoticeFilesystem = &NoticeFilesystemMetadata{CopyrightText: …}`。`NoticeFilesystem` は ID ハッシュに含めないため、カタログは `oldID` のまま差し替え。
 

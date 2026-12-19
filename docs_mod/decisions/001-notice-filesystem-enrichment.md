@@ -55,4 +55,5 @@ fork 上の実装判断は **決定** に収め、実測の正本は `test-resul
 
 ### 挙動・品質 (任意) `{@001-notice-filesystem-enrichment:s-h006}`
 
-* (2026-12-13) SPDX tag-value / CycloneDX XML の著作権配線と回帰方針は [決定 #6](#001-notice-filesystem-enrichment-s-h001)・[#10](#001-notice-filesystem-enrichment-s-h001) に移管済み。残タスクなし。
+* (2026-12-13) SPDX tag-value / CycloneDX XML の著作権配線と回帰方針は [決定 #6](#001-notice-filesystem-enrichment-s-h001)、[#10](#001-notice-filesystem-enrichment-s-h001) に移管済み。
+* **GPL `s2j-*` Copyright 文言:** [ADR-002](./002-gpl-appendix-copyright-marker.md) — 付録 `<one line…>` マーカー直後の記入済み行を優先 (P2-4)。

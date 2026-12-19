@@ -55,6 +55,7 @@
 | P1-4: ユニットテスト | はい | はい | `go test` / `golangci-lint` (変更パッケージ) ローカル緑 |
 | P1-5: 結合確認 | はい | はい | Cozy Brew @ `50075c49`: `swift-concurrency-extras` 全バージョン `MIT` ([test-results](./test-results.md)) |
 | P2-1: copyright 抽出 | はい | はい | `copyright.go` (行頭 `Copyright` / `©` / `(c)`) |
+| P2-4: GPL 付録マーカー | はい | はい | [ADR-002](./decisions/002-gpl-appendix-copyright-marker.md) |
 | P2-2: SPDX `copyrightText` | はい | はい | `Package.NoticeFilesystem` → `to_format_model` |
 | P2-3: [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) 3件追記 | はい | はい | [test-results §P2](./test-results.md#docs_mod_test-results-s-cozy-brew-p2) (未 push) |
 | P3-1: anchore に PR (License → Copyright) | いいえ | — | 方針: 二分割を確定。[§P3](#docs_mod_status-p3) |
@@ -89,6 +90,8 @@
 * [x] **P2-1** LICENSE から著作権行の抽出 — **テスト:** `copyright_test.go` / enricher 統合テスト
 * [x] **P2-2** SPDX / CycloneDX / syft-json → copyright — **テスト:** `notice_copyright_test.go` (SPDX / CDX)、回帰 `regression_test.go`
 * [x] **P2-3** [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) 代表3件 — **記録:** [test-results.md §Cozy Brew P2](./test-results.md#docs_mod_test-results-s-cozy-brew-p2)
+* [x] **P2-4** GPL 付録マーカー近傍 — **テスト:** `copyright_test.go` + `s2j-about-window-LICENSE` ([ADR-002](./decisions/002-gpl-appendix-copyright-marker.md))
+* [x] **P2-4手動** Cozy Brew `build:release:clean` + `ack:generate` (2026-12-19) — **記録:** [test-results § P2-4](./test-results.md#docs_mod_test-results-s-p2-4-gpl-copyright)
 
 ### フェーズ3: ドキュメント・上流 `{@docs_mod_status-p3}` `{@docs_mod_status:s-h009}`
 

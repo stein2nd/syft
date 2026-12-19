@@ -1,6 +1,8 @@
 package noticeenrichment
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/require"
@@ -41,4 +43,31 @@ copyright holder, and you cure the violation prior to 30 days after
 Copyright (C) <year>  <name of author>`
 	got := extractCopyrightLines(text)
 	require.Equal(t, "Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>; Copyright (C) <year>  <name of author>", got)
+}
+
+func Test_extractCopyrightLines_gplAppendixMarkerPrefersAuthorLine(t *testing.T) {
+	text := `Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+    <one line to give the program's name and a brief idea of what it does.>
+    Copyright (C) 2024  Koutarou Ishikawa
+    This program is free software`
+	got := extractCopyrightLines(text)
+	require.Equal(t, "Copyright (C) 2024  Koutarou Ishikawa", got)
+}
+
+func Test_extractCopyrightLines_s2jAboutWindowLicenseFixture(t *testing.T) {
+	path := filepath.Join("testdata", "licenses", "s2j-about-window-LICENSE")
+	raw, err := os.ReadFile(path)
+	require.NoError(t, err)
+	got := extractCopyrightLines(string(raw))
+	require.Equal(t, "Copyright (C) 2024  Koutarou Ishikawa", got)
+}
+
+func Test_isCopyrightPlaceholderLine(t *testing.T) {
+	require.True(t, isCopyrightPlaceholderLine("Copyright (C) <year>  <name of author>"))
+	require.False(t, isCopyrightPlaceholderLine("Copyright (C) 2024  Koutarou Ishikawa"))
+}
+
+func Test_isFilledGplAppendixCopyrightLine_requiresFourDigitYear(t *testing.T) {
+	require.True(t, isFilledGplAppendixCopyrightLine("Copyright (C) 2024  Example"))
+	require.False(t, isFilledGplAppendixCopyrightLine("Copyright (C) <year>  <name of author>"))
 }
