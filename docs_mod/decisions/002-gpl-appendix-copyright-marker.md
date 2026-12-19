@@ -2,7 +2,7 @@
 
 **状態:** 承認 (fork **P2-4** 実装済み、Cozy Brew 手動受け入れ: 2026-12-19)  
 **日付:** 2026-12-19  
-**関連:** [ADR-001](./001-notice-filesystem-enrichment.md)、[Cozy Brew ack-sbom-license-trace focus #8](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/ack-sbom-license-trace.md)、[test-results § focus #8](../test-results.md#docs_mod_test-results-s-cozy-brew-focus-notice)  
+**関連:** [ADR-001](./001-notice-filesystem-enrichment.md)、[anchore/syft#5775](https://github.com/anchore/syft/issues/5775)、[Cozy Brew ack-sbom-license-trace focus #8](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/ack-sbom-license-trace.md)、[test-results § focus #8](../test-results.md#docs_mod_test-results-s-cozy-brew-focus-notice)  
 **コード正本:** `syft/pkg/cataloger/noticeenrichment/copyright.go`
 
 ## 背景 `{@002-gpl-appendix-copyright-marker:s-h001}`
