@@ -29,6 +29,8 @@
 2. `npx s2j-acknowledgements generate --verbose --keep-intermediate` — [roadmap §横断](../implementation-roadmap.md#docs_mod_implementation-roadmap-s-cross)
 3. ホスト ([S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) 等) の Notice 表と `build/oss-notice/sbom*.spdx.json`
 
+**WordPress / Composer:** `wordpress` プリセットの `scanPaths: [".", "vendor"]` で、ルート `composer.lock` 由来行 (例: `s2j/wp-help-tab`) は **partial-0** (プロジェクトルート、`vendor/**` exclude) に載る。fork **[ADR-003](../decisions/003-composer-vendor-license-copyright.md) / P2-5** 以降、`enrichmentCheckoutDirs` が `vendor/<composer-name>` を試すため、`vendor/s2j/wp-help-tab/LICENSE` から **Copyright** を補完できる (両 Notice フラグ必須)。nested lock 由来行が **partial-1** (`vendor/` スキャン) だけ Copyright 付きだった非対称は ADR 参照。手動受け入れ: [test-results § P2-5](../test-results.md#docs_mod_test-results-s-p2-5-composer-vendor)。未検証ホストでは Ack `packageOverrides` で暫定可。
+
 ## 追加フラグ `{@s2j-acknowledgements:s-h003}`
 
 名称は [implementation-roadmap.md §CLI](../implementation-roadmap.md#docs_mod_implementation-roadmap-s-cli) と同期。`runSyftScan` は **末尾にそのまま付与** されます。

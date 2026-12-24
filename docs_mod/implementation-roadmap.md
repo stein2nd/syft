@@ -82,6 +82,7 @@ SPDX 出力では **`license.Declared` のみ** が `licenseDeclared` に載る�
 
 * `checkoutRootFromLocalPath` がパス中の `checkouts/<segment>` を検出。
 * `enrichmentCheckoutDirs` は SwiftPM の **フラット checkout ツリー** と、`Package.resolved` だけが別パッケージ配下にある SPM ケース向け。
+* **Composer:** ルート lock 行向けに `vendor/<composer-name>` — [ADR-003](./decisions/003-composer-vendor-license-copyright.md) / **P2-5** (fork 実装済み)。
 
 ## 実装タスク分割 `{@docs_mod_implementation-roadmap:s-h009}`
 
@@ -105,6 +106,21 @@ SPDX 出力では **`license.Declared` のみ** が `licenseDeclared` に載る�
 | P2-2 | SPDX `copyrightText` 出力 |
 | P2-3 | `docs_mod/test-results.md` に [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) **3** 件追記 |
 | P2-4 | [ADR-002](./decisions/002-gpl-appendix-copyright-marker.md) — GPL 付録マーカー近傍の Copyright 優先 (`s2j-about-window` 等) |
+| P2-5 | [ADR-003](./decisions/003-composer-vendor-license-copyright.md) — Composer `vendor/<name>` 探索 (WordPress / Local + `composer.lock` 行) |
+
+### フェーズ2拡張: Composer vendor (`P2-5`) `{@docs_mod_implementation-roadmap-s-p2-5}` `{@docs_mod_implementation-roadmap:s-composer-vendor-p2-5-docsmodimplementation-r}`
+
+**状態:** 仕様承認 ([ADR-003](./decisions/003-composer-vendor-license-copyright.md))、**コード未着手**。
+
+| ID | 内容 | 主な触る場所 |
+| --- | --- | --- |
+| P2-5a | `enrichmentCheckoutDirs` に `vendor/<p.Name>` (`PhpComposerPkg`) | `noticeenrichment/checkouts.go` |
+| P2-5b | `enrichCopyright` の限定付き `RelativeToPackage` フォールバック | `noticeenrichment/copyright.go` |
+| P2-5c | ユニット + [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) 手動 | `testdata/`、[test-results § P2-5](./test-results.md#docs_mod_test-results-s-p2-5-composer-vendor) |
+
+**背景:** Local by Flywheel 等の **WordPress プラグイン / テーマ** で Composer `vendor/` を使うと、ルート `composer.lock` 由来パッケージ (例: `s2j/wp-help-tab`) は SPDX evidence が lock のみになり、現行の SwiftPM 向け `checkouts/<name>` / `<name>` ヒントでは **`vendor/s2j/wp-help-tab/LICENSE`** に届かない。Ack `scanPaths: [".", "vendor"]` の **partial-0** で解決するのが第一目的 (**partial-1** だけに依存しない)。
+
+**checkouts ヒューリスティック補足:** [§checkouts](#docs_mod_implementation-roadmap-s-checkouts) は SwiftPM 向け。Composer は **オンディスクで `vendor/` 接頭辞** が付く (scan root がプロジェクトルートのとき)。
 
 **コード正本 (P2-1 / P2-2):** `noticeenrichment/copyright.go`、`filesystem_enrichment.go` (`applyCopyrightReplacements`)、`pkg.NoticeFilesystemMetadata` + `pkg.Package.NoticeFilesystem` (`pkg/notice_filesystem.go`、`hash:"ignore"`)、`spdxhelpers.packageCopyrightText`。
 
@@ -140,7 +156,7 @@ jq -r '.packages[] | select(.name=="swift-concurrency-extras" or .name=="textual
   "\(.name) \(.versionInfo) copyright=\(.copyrightText)"' out.spdx.json
 ```
 
-### フェーズ3: ドキュメント・上流 `{@docs_mod_implementation-roadmap:s-h013}`
+### フェーズ3: ドキュメント・上流 `{@docs_mod_implementation-roadmap:s-h014}`
 
 | ID | 内容 |
 | --- | --- |
@@ -162,7 +178,7 @@ jq -r '.packages[] | select(.name=="swift-concurrency-extras" or .name=="textual
 
 詳細は [sbom-license-copyright-trace](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/sbom-license-copyright-trace.md)、ホスト [ack-sbom-license-trace](https://github.com/stein2nd/s2j-cozy-brew/blob/main/docs/ack-sbom-license-trace.md)。
 
-## 受け入れ (フェーズ1) `{@docs_mod_implementation-roadmap:s-h015}`
+## 受け入れ (フェーズ1) `{@docs_mod_implementation-roadmap:s-h016}`
 
 ホスト例: [S2J Cozy Brew](https://github.com/stein2nd/s2j-cozy-brew) `SourcePackages/checkouts`。
 
@@ -196,7 +212,7 @@ jq -r '.packages[] | select(.name=="swift-concurrency-extras" or .name=="textual
 
 `prepareSpdxFile` / `packageOverrides` は **fill-unknown** のまま、Syft が埋めた行は Feluda 前でも unknown 判定から外れることを確認しました。
 
-## リスク・上流との関係 `{@docs_mod_implementation-roadmap:s-h016}`
+## リスク・上流との関係 `{@docs_mod_implementation-roadmap:s-h017}`
 
 * **挙動変更はフラグ OFF ではゼロ**: 上流 PR の説明の中心。
 * `checkouts/<name>` / `<p.Name>` ヒューリスティックは SwiftPM 以外でも誤爆しうる → 対象は **eligibility 通過時のみ** (空、`NOASSERTION` 相当、誤帰属)。すでに妥当な `Declared` は不変。
@@ -204,7 +220,7 @@ jq -r '.packages[] | select(.name=="swift-concurrency-extras" or .name=="textual
 * Copyright の自動抽出は誤検出がありうる → **別フラグ** (`copyright`)、行頭ヒューリスティックのみ、Notice 用明記必須。
 * Ack 横断では **ホスト `ack.config` 本体** に `extraArgs` を入れる前に、一時 config + `generate` で partial / Notice を確認する運用を推奨 (`ACKNOWLEDGEMENTS.md` が上書きされる)。
 
-## 関連 `{@docs_mod_implementation-roadmap:s-h017}`
+## 関連 `{@docs_mod_implementation-roadmap:s-h018}`
 
 * [s2j-acknowledgements ADR-008](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/008-spm-sbom-license-and-copyright.md)
 * [sbom-license-copyright-trace](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/sbom-license-copyright-trace.md)

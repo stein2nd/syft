@@ -57,3 +57,4 @@ fork 上の実装判断は **決定** に収め、実測の正本は `test-resul
 
 * (2026-12-13) SPDX tag-value / CycloneDX XML の著作権配線と回帰方針は [決定 #6](#001-notice-filesystem-enrichment-s-h001)、[#10](#001-notice-filesystem-enrichment-s-h001) に移管済み。
 * **GPL `s2j-*` Copyright 文言:** [ADR-002](./002-gpl-appendix-copyright-marker.md) — 付録 `<one line…>` マーカー直後の記入済み行を優先 (P2-4)。
+* **Composer `vendor/` (WordPress 等):** [ADR-003](./003-composer-vendor-license-copyright.md) — **P2-5** で `vendor/<name>` 探索を追加 (手動ホストは [test-results § P2-5](../test-results.md#docs_mod_test-results-s-p2-5-composer-vendor))。

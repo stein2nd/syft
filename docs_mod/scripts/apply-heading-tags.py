@@ -25,6 +25,7 @@ TARGETS = [
     "implementation-roadmap.md",
     "decisions/001-notice-filesystem-enrichment.md",
     "decisions/002-gpl-appendix-copyright-marker.md",
+    "decisions/003-composer-vendor-license-copyright.md",
     "decisions/README.md",
     "integration/s2j-acknowledgements.md",
     "upstream-pr/README.md",

@@ -4,6 +4,17 @@
 
 **[anchore/syft](https://github.com/anchore/syft) (上流) の公式ドキュメントではありません。** リリースバイナリにも同梱しません。
 
+## Cursor ルール (日本語ロケール)
+
+正本は [`rules/japanese-locale.mdc`](./rules/japanese-locale.mdc) です (**Git 追跡**)。Cursor が読むのはリポジトリ直下の [`.cursor/rules/`](https://cursor.com/docs/context/rules) のみですので、**ローカルでシンボリックリンク** を張ります (`.cursor/` 全体は gitignore)。
+
+```zsh
+mkdir -p .cursor/rules
+ln -sf ../../docs_mod/rules/japanese-locale.mdc .cursor/rules/japanese-locale.mdc
+```
+
+anchore 向け PR には `.cursor/**` を含めない (oss-housekeeper の guarded-files 回避)。`docs_mod/**` も通常は PR に含めません。
+
 ## VS Code / npm スクリプト
 
 リポジトリ内の **fixture 用 `package.json`** (`**/testdata/**`) が NPM Scripts ビューを埋めないよう、[s2j-acknowledgements のワークスペース](https://github.com/stein2nd/s2j-acknowledgements) と同様に `npm.exclude` を設定しています。

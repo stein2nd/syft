@@ -2,8 +2,13 @@
 
 ## unreleased
 
+### Added
+
+* [ADR-003](./decisions/003-composer-vendor-license-copyright.md): Composer `vendor/<name>` とルート `composer.lock` 行の探索ギャップの設計 (WordPress / Local)。
+
 ### Changed
 
+* **Copyright (P2-5 / ADR-003):** `PhpComposerPkg` 向けに `enrichmentCheckoutDirs` へ `vendor/<composer-name>` を追加。Copyright は checkout 探索後に限定付き `RelativeToPackage` フォールバック。
 * **Copyright (P2-4 / ADR-002):** GPL 付録の `one line to give the program` マーカー直後 (最大5行) に4桁年付き `Copyright` があるとき、その行だけを `copyrightText` にする (`s2j-about-window` → `Copyright (C) 2024  Koutarou Ishikawa`)。マーカーなしは従来の全文スキャン。
 
 ### Added

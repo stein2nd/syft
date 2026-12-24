@@ -187,3 +187,19 @@ npx s2j-acknowledgements generate \
 | `s2j-source-list` 2.0.32 | `Copyright (C) 2024  Koutarou Ishikawa` |
 
 `swift-concurrency-extras` / `textual` / `swiftui-math` は従来どおり。未充足 `(unknown)` 行は変更なし。
+
+### Composer vendor / WordPress (`P2-5`) `{@docs_mod_test-results-s-p2-5-composer-vendor}` `{@docs_mod_test-results:s-h006}`
+
+**仕様:** [ADR-003](./decisions/003-composer-vendor-license-copyright.md)
+
+**自動 (2026-12-24):** `go test ./syft/pkg/cataloger/noticeenrichment/...`
+
+| テスト | 期待 |
+| --- | --- |
+| `Test_enrichmentCheckoutDirs_includesComposerVendor` | `vendor/s2j/wp-help-tab` が探索リストに含まれる |
+| `TestApplyFilesystemEnrichment_copyright_composerVendorFromProjectRoot` | scan root `.` + lock 証拠、`s2j/wp-help-tab` → `Copyright (C) 2026  Koutarou Ishikawa` ([ADR-002](./decisions/002-gpl-appendix-copyright-marker.md)) |
+| `TestApplyFilesystemEnrichment_copyright_composerVendorScanRoot` | scan root `vendor/` + `doctrine/instantiator` → `Doctrine Project` (回帰) |
+
+**ホスト (ギャップ確認、2026-12-24・実装前):** [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) — `vendor/s2j/wp-help-tab/LICENSE` に著者行があるが Notice 表 **Copyright 列が空** (`NOASSERTION`)。原因は [ADR-003](./decisions/003-composer-vendor-license-copyright.md) §問題。
+
+**手動 (未):** fork ビルド + 両 Notice フラグで `generate` — `s2j/wp-help-tab` の `copyrightText` / Components Copyright 列。

@@ -86,10 +86,8 @@ __pycache__/
 # Cursor / VS Code workspace (local)
 *.code-workspace
 
-# Editor / agent (local only; shared project rules under .cursor/rules/)
-.cursor/*
-!.cursor/rules/
-!.cursor/rules/**
+# Editor / agent (local only; 上流 PR に含めない). Rule 正本: docs_mod/rules/japanese-locale.mdc
+.cursor/
 
 # Editor settings
 .vscode/*
