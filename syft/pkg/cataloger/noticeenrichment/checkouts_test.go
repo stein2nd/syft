@@ -17,6 +17,20 @@ func Test_enrichmentCheckoutDirs_includesPackageName(t *testing.T) {
 	require.Contains(t, dirs, "checkouts/swift-concurrency-extras")
 }
 
+func Test_enrichmentCheckoutDirs_includesComposerVendor(t *testing.T) {
+	p := pkg.Package{Name: "s2j/wp-help-tab", Type: pkg.PhpComposerPkg}
+	dirs := enrichmentCheckoutDirs(p)
+	require.Equal(t, "s2j/wp-help-tab", dirs[0])
+	require.Contains(t, dirs, "vendor/s2j/wp-help-tab")
+}
+
+func Test_enrichmentCheckoutDirs_composerVendorScanRootRegression(t *testing.T) {
+	p := pkg.Package{Name: "doctrine/instantiator", Type: pkg.PhpComposerPkg}
+	dirs := enrichmentCheckoutDirs(p)
+	require.Equal(t, "doctrine/instantiator", dirs[0])
+	require.Contains(t, dirs, "vendor/doctrine/instantiator")
+}
+
 func Test_checkoutRootFromLocalPath(t *testing.T) {
 	tests := []struct {
 		path    string

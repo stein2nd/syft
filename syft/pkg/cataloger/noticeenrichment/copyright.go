@@ -29,6 +29,9 @@ func enrichCopyright(ctx context.Context, resolver file.Resolver, p pkg.Package)
 	if text == "" {
 		text = copyrightTextFromCheckoutDirs(ctx, resolver, p)
 	}
+	if text == "" && copyrightLocationsAllowRelativeSearch(p) {
+		text = copyrightTextFromRelativeToPackage(ctx, resolver, p)
+	}
 	if text == "" {
 		return p
 	}
@@ -69,6 +72,11 @@ func copyrightTextFromCheckoutDirs(ctx context.Context, resolver file.Resolver, 
 		}
 	}
 	return ""
+}
+
+func copyrightTextFromRelativeToPackage(ctx context.Context, resolver file.Resolver, p pkg.Package) string {
+	working := licenses.RelativeToPackage(ctx, resolver, p)
+	return copyrightTextFromLicenseSet(working.Licenses)
 }
 
 // extractCopyrightLines collects lines that look like copyright notices from license file text.

@@ -54,6 +54,9 @@ func enrichmentCheckoutDirs(p pkg.Package) []string {
 
 	add(&preferred, p.Name)
 	add(&preferred, path.Join("checkouts", p.Name))
+	if vendorDir := composerVendorDir(p); vendorDir != "" {
+		add(&preferred, vendorDir)
+	}
 
 	for _, dir := range checkoutDirs(p) {
 		_, segment := checkoutRootFromLocalPath(dir)

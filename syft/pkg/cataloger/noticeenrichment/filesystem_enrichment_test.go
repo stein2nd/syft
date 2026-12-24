@@ -141,3 +141,85 @@ func TestApplyFilesystemEnrichment_copyright(t *testing.T) {
 	require.NotNil(t, got.NoticeFilesystem)
 	require.Contains(t, got.NoticeFilesystem.CopyrightText, "Apple Inc.")
 }
+
+func TestApplyFilesystemEnrichment_copyright_composerVendorFromProjectRoot(t *testing.T) {
+	resolver := fileresolver.NewFromUnindexedDirectory("testdata/composer-project")
+	ctx := context.TODO()
+	scanner, err := intLicenses.NewDefaultScanner()
+	require.NoError(t, err)
+	ctx = intLicenses.SetContextLicenseScanner(ctx, scanner)
+
+	catalog := pkg.NewCollection()
+	p := pkg.Package{
+		Name:    "s2j/wp-help-tab",
+		Version: "1.0.0",
+		Type:    pkg.PhpComposerPkg,
+	}
+	locs, err := resolver.FilesByPath("composer.lock")
+	require.NoError(t, err)
+	p.Locations = file.NewLocationSet(locs[0].WithAnnotation(pkg.EvidenceAnnotationKey, pkg.PrimaryEvidenceAnnotation))
+	p.Licenses = pkg.NewLicenseSet(pkg.License{
+		Type:           license.Declared,
+		SPDXExpression: "GPL-3.0-or-later",
+	})
+	p.SetID()
+	catalog.Add(p)
+
+	ApplyFilesystemEnrichment(ctx, cataloging.NoticeConfig{
+		FilesystemEnrichment: cataloging.NoticeFilesystemEnrichmentSettings{
+			Enabled:   true,
+			Copyright: true,
+		},
+	}, resolver, catalog)
+
+	var got *pkg.Package
+	for pp := range catalog.Enumerate() {
+		if pp.Name == "s2j/wp-help-tab" {
+			cp := pp
+			got = &cp
+			break
+		}
+	}
+	require.NotNil(t, got)
+	require.NotNil(t, got.NoticeFilesystem)
+	require.Equal(t, "Copyright (C) 2026  Koutarou Ishikawa", got.NoticeFilesystem.CopyrightText)
+}
+
+func TestApplyFilesystemEnrichment_copyright_composerVendorScanRoot(t *testing.T) {
+	resolver := fileresolver.NewFromUnindexedDirectory("testdata/composer-vendor-scan")
+	ctx := context.TODO()
+	scanner, err := intLicenses.NewDefaultScanner()
+	require.NoError(t, err)
+	ctx = intLicenses.SetContextLicenseScanner(ctx, scanner)
+
+	catalog := pkg.NewCollection()
+	p := pkg.Package{
+		Name:    "doctrine/instantiator",
+		Version: "1.0.0",
+		Type:    pkg.PhpComposerPkg,
+	}
+	locs, err := resolver.FilesByPath("vendor/doctrine/instantiator/LICENSE")
+	require.NoError(t, err)
+	p.Locations = file.NewLocationSet(locs[0])
+	p.SetID()
+	catalog.Add(p)
+
+	ApplyFilesystemEnrichment(ctx, cataloging.NoticeConfig{
+		FilesystemEnrichment: cataloging.NoticeFilesystemEnrichmentSettings{
+			Enabled:   true,
+			Copyright: true,
+		},
+	}, resolver, catalog)
+
+	var got *pkg.Package
+	for pp := range catalog.Enumerate() {
+		if pp.Name == "doctrine/instantiator" {
+			cp := pp
+			got = &cp
+			break
+		}
+	}
+	require.NotNil(t, got)
+	require.NotNil(t, got.NoticeFilesystem)
+	require.Contains(t, got.NoticeFilesystem.CopyrightText, "Doctrine Project")
+}
