@@ -143,7 +143,7 @@ npx s2j-acknowledgements generate \
 | `swift-concurrency-extras` 1.3.1 / 1.3.2 / 1.4.3 | `MIT` | `Copyright (c) 2023 Point-Free` |
 | `textual` 0.5.0 | `MIT AND LicenseRef-…` | `Copyright (c) 2024 Guille Gonzalez` |
 
-**`pipeline.packageOverrides`:** verbose `packageOverrides: patched 0 row(s) from 1/1 rule(s)` — `textual` は Syft 側ですでに SPDX が載っており、fill-unknown 用 override は **上書き不要** (競合なし)。
+**`pipeline.packageOverrides`:** verbose `packageOverrides: patched 0 row(s) from 1/1 rule(s)`: `textual` は Syft 側ですでに SPDX が載っており、fill-unknown 用 override は **オーバーライト不要** (競合なし)。
 
 **Notice 表 (`CozyBrewApp/Resources/ACKNOWLEDGEMENTS.md`):**
 
@@ -188,7 +188,7 @@ npx s2j-acknowledgements generate \
 
 `swift-concurrency-extras` / `textual` / `swiftui-math` は従来どおり。未充足 `(unknown)` 行は変更なし。
 
-### Composer vendor / WordPress (`P2-5`) `{@docs_mod_test-results-s-p2-5-composer-vendor}` `{@docs_mod_test-results:s-h006}`
+### Composer vendor / WordPress (`P2-5`) `{@docs_mod_test-results-s-p2-5-composer-vendor}` `{@docs_mod_test-results:s-composer-vendor-wordpress-p2-5}`
 
 **仕様:** [ADR-003](./decisions/003-composer-vendor-license-copyright.md)
 
@@ -202,4 +202,28 @@ npx s2j-acknowledgements generate \
 
 **ホスト (ギャップ確認、2026-12-24・実装前):** [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) — `vendor/s2j/wp-help-tab/LICENSE` に著者行があるが Notice 表 **Copyright 列が空** (`NOASSERTION`)。原因は [ADR-003](./decisions/003-composer-vendor-license-copyright.md) §問題。
 
-**手動 (未):** fork ビルド + 両 Notice フラグで `generate` — `s2j/wp-help-tab` の `copyrightText` / Components Copyright 列。
+**手動 Syft (2026-12-24、fork ビルド後):** [S2J Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) (Local Sites 同等ツリー)、両 Notice フラグ。
+
+```zsh
+PLUGIN=…/s2j-inquiry-destination
+./bin/syft scan "$PLUGIN" -o spdx-json=/tmp/inq.spdx.json -q \
+  --notice-filesystem-enrichment --notice-filesystem-enrichment-copyright
+jq -r '.packages[] | select(.name=="s2j/wp-help-tab") | .copyrightText' /tmp/inq.spdx.json
+# → Copyright (C) 2026  Koutarou ISHIKAWA
+
+./bin/syft scan "$PLUGIN" … --exclude './vendor/**' …
+jq …
+# → NOASSERTION
+```
+
+**Ack `generate` (当時の `scan.exclude` + partial-0):** マージ SBOM の `s2j/wp-help-tab` は **仍 `NOASSERTION`**、Notice 表 Copyright 列 **空**。要 [ADR-003 §Syft exclude](./decisions/003-composer-vendor-license-copyright.md#003-composer-vendor-license-copyright-s-syft-exclude) / Ack 側 exclude 見直し。
+
+**Ack E2E (2026-12-25、クローズ):** [S2J Acknowledgements ADR-009](https://github.com/stein2nd/s2j-acknowledgements/blob/main/docs/decisions/009-wordpress-vendor-scan-exclude.md) (`scan.exclude` から `vendor/**` 撤回) + unreleased Ack (`reconcileWordPressHostProductPackages` でホスト1行) + fork `bin/syft` (両 Notice フラグ)。テストベッド: Local Sites `…/wp-content/plugins/s2j-inquiry-destination` (`plugins/syft` → 本 fork)、`pipeline.noticeProductName`: **S2J Inquiry Destination**。
+
+| 確認 | 結果 |
+| --- | --- |
+| マージ SBOM `s2j/wp-help-tab.copyrightText` | `Copyright (C) 2026  Koutarou ISHIKAWA` |
+| Notice Components `s2j/wp-help-tab` Copyright 列 | 同上 |
+| ホスト | **S2J Inquiry Destination** 0.2.5 / **GPL-3.0-or-later** 1行 (`s2j-inquiry-destination` npm 行、`LicenseRef-GPL` 二重なし) |
+
+**残 (fork 外):** [S2J WP Help Tab](https://github.com/stein2nd/s2j-wp-help-tab): ヘルプタブ UI への安全な組込み ([Inquiry Destination](https://github.com/stein2nd/s2j-inquiry-destination) 設定画面「ヘルプ」手動確認) は未。

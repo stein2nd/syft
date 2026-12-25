@@ -9,7 +9,7 @@
 
 1. **タイミング:** 全 catalog task 完了後、`CreateSBOM` が SBOM を返す直前。言語非依存 (checkout 直下の LICENSE、`checkouts/<name>/` ヒント、必要時のみ Primary Evidence 横)。
 2. **フラグ:** `notice.filesystem-enrichment.enabled` デフォルト **false**。Copyright は `notice.filesystem-enrichment.copyright` で別途 (デフォルト false)。CLI 案は roadmap 参照。best effort、Notice 補助と明記。
-3. **補完対象 (フェーズ1・決定):** `Licenses.Empty()` に加え、SPDX `licenseDeclared` が実質 `NOASSERTION` な行、および **他パッケージ LICENSE の誤帰属** 疑いの行。有効な `license.Declared` + SPDX がある行は上書きしない。探索順・誤帰属判定は [roadmap §補完アルゴリズム](./implementation-roadmap.md#docs_mod_implementation-roadmap-s-h005)。
+3. **補完対象 (フェーズ1・決定):** `Licenses.Empty()` に加え、SPDX `licenseDeclared` が実質 `NOASSERTION` な行、および **他パッケージ LICENSE の誤帰属** 疑いの行。有効な `license.Declared` + SPDX がある行はオーバーライトしない。探索順・誤帰属判定は [roadmap §補完アルゴリズム](./implementation-roadmap.md#docs_mod_implementation-roadmap-s-h005)。
 4. **Copyright (フェーズ2):** `notice.filesystem-enrichment.copyright` + `--notice-filesystem-enrichment-copyright`。`enabled` が false なら copyright も実行しない。著作権データは `Metadata` ではなく **`pkg.Package.NoticeFilesystem`** (`*NoticeFilesystemMetadata`) に載せ、既存 Swift 等の `Metadata` と共存する。
 5. **著作権抽出:** LICENSE / 補完済み `License.Contents` から、行頭が `Copyright` / `©` / `(c)` の行だけを連結 (best effort)。詳細は [roadmap §フェーズ2](./implementation-roadmap.md#docs_mod_implementation-roadmap-s-copyright)。
 6. **著作権の出力:** `pkg.Package.NoticeCopyrightText()` を SPDX JSON / **tag-value** の `PackageCopyrightText`、CycloneDX JSON / **XML** の `copyright`、`syft-json` の `noticeFilesystem` に配線 (データがないときは従来どおり空 / `NOASSERTION`)。SPDX、CycloneDX には syft 専用の `noticeFilesystem` ブロックは載せない (標準フィールドのみ)。

@@ -8,7 +8,7 @@
 
 ## ゴール `{@docs_mod_implementation-roadmap:s-h001}`
 
-言語非依存の **filesystem enrichment** で、`licenseDeclared` が空 / `NOASSERTION` になりやすい行に、checkout 直下の `LICENSE` 等から SPDX ID を **best effort** で補います。フェーズ2では同一 LICENSE 読取から **著作権行** を抽出し SPDX `copyrightText` に配線します (別フラグ)。[S2J Acknowledgements](https://github.com/stein2nd/s2j-acknowledgements) の `pipeline.packageOverrides` は **手動・監査層** として維持し、自動補完で上書きしません。
+言語非依存の **filesystem enrichment** で、`licenseDeclared` が空 / `NOASSERTION` になりやすい行に、checkout 直下の `LICENSE` 等から SPDX ID を **best effort** で補います。フェーズ2では同一 LICENSE 読取から **著作権行** を抽出し SPDX `copyrightText` に配線します (別フラグ)。[S2J Acknowledgements](https://github.com/stein2nd/s2j-acknowledgements) の `pipeline.packageOverrides` は **手動・監査層** として維持し、自動補完でオーバーライトしません。
 
 ## Git ブランチ `{@docs_mod_implementation-roadmap:s-git}`
 
@@ -108,7 +108,7 @@ SPDX 出力では **`license.Declared` のみ** が `licenseDeclared` に載る�
 | P2-4 | [ADR-002](./decisions/002-gpl-appendix-copyright-marker.md) — GPL 付録マーカー近傍の Copyright 優先 (`s2j-about-window` 等) |
 | P2-5 | [ADR-003](./decisions/003-composer-vendor-license-copyright.md) — Composer `vendor/<name>` 探索 (WordPress / Local + `composer.lock` 行) |
 
-### フェーズ2拡張: Composer vendor (`P2-5`) `{@docs_mod_implementation-roadmap-s-p2-5}` `{@docs_mod_implementation-roadmap:s-composer-vendor-p2-5-docsmodimplementation-r}`
+### フェーズ2拡張: Composer vendor (`P2-5`) `{@docs_mod_implementation-roadmap-s-p2-5}` `{@docs_mod_implementation-roadmap:s-composer-vendor-p2-5}`
 
 **状態:** 仕様承認 ([ADR-003](./decisions/003-composer-vendor-license-copyright.md))、**コード未着手**。
 
@@ -218,7 +218,7 @@ jq -r '.packages[] | select(.name=="swift-concurrency-extras" or .name=="textual
 * `checkouts/<name>` / `<p.Name>` ヒューリスティックは SwiftPM 以外でも誤爆しうる → 対象は **eligibility 通過時のみ** (空、`NOASSERTION` 相当、誤帰属)。すでに妥当な `Declared` は不変。
 * **RelativeToPackage** は証拠パスにパッケージ名がないときは後回し。それでも隣接 LICENSE を拾うリスクは残る (best effort)。
 * Copyright の自動抽出は誤検出がありうる → **別フラグ** (`copyright`)、行頭ヒューリスティックのみ、Notice 用明記必須。
-* Ack 横断では **ホスト `ack.config` 本体** に `extraArgs` を入れる前に、一時 config + `generate` で partial / Notice を確認する運用を推奨 (`ACKNOWLEDGEMENTS.md` が上書きされる)。
+* Ack 横断では **ホスト `ack.config` 本体** に `extraArgs` を入れる前に、一時 config + `generate` で partial / Notice を確認する運用を推奨 (`ACKNOWLEDGEMENTS.md` がオーバーライトされる)。
 
 ## 関連 `{@docs_mod_implementation-roadmap:s-h018}`
 
